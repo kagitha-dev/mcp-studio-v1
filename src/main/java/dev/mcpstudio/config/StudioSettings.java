@@ -16,10 +16,21 @@ public class StudioSettings {
 
     public StudioSettings(@Value("${mcpstudio.data-dir:${user.home}/.mcp-studio}") String dataDir,
             @Value("${mcpstudio.maven-command:}") String mavenCommand,
-            @Value("${mcpstudio.access-token:}") String accessToken) {
+            @Value("${mcpstudio.access-token:}") String accessToken,
+            @Value("${server.address:}") String serverAddress) {
         this.dataDir = Path.of(dataDir).toAbsolutePath().normalize();
         this.mavenCommand = mavenCommand == null || mavenCommand.isBlank() ? defaultMaven() : mavenCommand.trim();
         this.accessToken = accessToken == null ? "" : accessToken.trim();
+        boolean local = serverAddress == null || serverAddress.isBlank() || serverAddress.equals("127.0.0.1")
+                || serverAddress.equals("localhost") || serverAddress.equals("::1");
+        if (!local && this.accessToken.isEmpty()) {
+            System.err.println("""
+
+                    WARNING: MCP Studio is listening on %s without an access token.
+                    Anyone who can reach it can run commands on this machine.
+                    Set mcpstudio.access-token (env MCPSTUDIO_ACCESS_TOKEN).
+                    """.formatted(serverAddress));
+        }
     }
 
     public Path dataDir() {

@@ -284,13 +284,13 @@ export default function App() {
               )}
             </div>
           ) : route === 'designer' ? (
-            <Designer ctx={ctx} />
+            <Designer key={ctx.project.id} ctx={ctx} />
           ) : route === 'code' ? (
-            <CodePage ctx={ctx} />
+            <CodePage key={ctx.project.id} ctx={ctx} />
           ) : route === 'client' ? (
-            <ClientPage ctx={ctx} />
+            <ClientPage key={ctx.project.id} ctx={ctx} />
           ) : (
-            <Inspector ctx={ctx} />
+            <Inspector key={ctx.project.id} ctx={ctx} />
           )}
         </main>
       </div>
